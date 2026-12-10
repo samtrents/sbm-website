@@ -1,6 +1,6 @@
 // SBM Furniture — the edit page.
-// Log in with your password, then change a price or a photo.
-// Press Save and the change appears on the website at once.
+// Log in with your GitHub token, then change a price or a photo.
+// Every change is saved in your repository, so the live site shows it too.
 
 const gate = document.getElementById("gate");
 const gateTitle = document.getElementById("gateTitle");
@@ -14,36 +14,38 @@ const logoutBtn = document.getElementById("logout");
 const addForm = document.getElementById("addForm");
 const addMsg = document.getElementById("addMsg");
 
-let key = sessionStorage.getItem("sbm-key") || "";
-let firstTime = false;
+const ownerInput = document.getElementById("owner");
+const repoInput = document.getElementById("repo");
+const branchInput = document.getElementById("branch");
+const passInput = document.getElementById("pass");
 
 const money = (value) => Number(value).toLocaleString("en-KE");
 
 function escapeHtml(text) {
-  return String(text || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  return String(text || "").replace(/[&<>\"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
 // ---------- Start ----------
 
+function fillForm() {
+  ownerInput.value = SBMStore.state.owner || "";
+  repoInput.value = SBMStore.state.repo || "";
+  branchInput.value = SBMStore.state.branch || "main";
+}
+
 async function start() {
+  fillForm();
+
+  if (!SBMStore.state.token) return;
+
+  gateMsg.textContent = "Checking your login…";
   try {
-    const answer = await fetch("/api/state", { cache: "no-store" });
-    const state = await answer.json();
-    firstTime = Boolean(state.locked);
+    await SBMStore.check();
+    gateMsg.textContent = "";
+    showPanel();
   } catch (error) {
-    gateMsg.textContent = "The server did not answer. Try again in a minute.";
-    return;
+    gateMsg.textContent = error.message;
   }
-
-  if (firstTime) {
-    gateTitle.textContent = "Make your password";
-    gateNote.textContent = "This is the first time. Choose a password for this page. Keep it safe: it is the only way to change prices and photos.";
-    gateBtn.textContent = "Save password";
-    document.getElementById("pass").setAttribute("autocomplete", "new-password");
-    return;
-  }
-
-  if (key) showPanel();
 }
 
 start();
@@ -52,39 +54,42 @@ start();
 
 gateForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const password = document.getElementById("pass").value;
-  gateMsg.textContent = "Please wait…";
+
+  const values = {
+    owner: ownerInput.value.trim(),
+    repo: repoInput.value.trim(),
+    branch: branchInput.value.trim() || "main",
+    token: passInput.value.trim(),
+  };
+
+  if (!values.token) {
+    gateMsg.textContent = "Type your access token.";
+    return;
+  }
+
+  gateBtn.disabled = true;
+  gateMsg.textContent = "Checking your login…";
 
   try {
-    const answer = await fetch(firstTime ? "/api/setup" : "/api/login", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ password }),
-    });
-    const data = await answer.json().catch(() => ({}));
-
-    if (!answer.ok) {
-      gateMsg.textContent = data.error || "Could not log in.";
-      return;
-    }
-
-    key = password;
-    sessionStorage.setItem("sbm-key", key);
+    SBMStore.remember(values);
+    await SBMStore.check();
+    passInput.value = "";
     gateMsg.textContent = "";
-    document.getElementById("pass").value = "";
     showPanel();
   } catch (error) {
-    gateMsg.textContent = "The server did not answer. Try again.";
+    gateMsg.textContent = error.message;
+  } finally {
+    gateBtn.disabled = false;
   }
 });
 
 logoutBtn.addEventListener("click", () => {
-  sessionStorage.removeItem("sbm-key");
-  key = "";
+  SBMStore.forget();
+  passInput.value = "";
   panel.hidden = true;
   gate.hidden = false;
-  gateTitle.textContent = "Enter your password";
-  gateNote.textContent = "This page is for you only. Customers see the prices you save here.";
+  gateTitle.textContent = "Log in to edit the site";
+  gateMsg.textContent = "Logged out. The token is gone from this browser.";
   gateBtn.textContent = "Log in";
 });
 
@@ -93,6 +98,7 @@ logoutBtn.addEventListener("click", () => {
 function showPanel() {
   gate.hidden = true;
   panel.hidden = false;
+  gateBtn.textContent = "Log in";
   loadProducts();
 }
 
@@ -101,15 +107,14 @@ async function loadProducts() {
 
   let list;
   try {
-    const answer = await fetch("/api/products", { cache: "no-store" });
-    list = await answer.json();
+    list = await SBMStore.list();
   } catch (error) {
-    rowsBox.innerHTML = '<p class="msg">Could not load the list. Check your internet.</p>';
+    rowsBox.innerHTML = '<p class="msg">' + escapeHtml(error.message) + "</p>";
     return;
   }
 
-  if (!Array.isArray(list)) {
-    rowsBox.innerHTML = '<p class="msg">' + escapeHtml(list && list.error ? list.error : "Could not load the list.") + "</p>";
+  if (!list.length) {
+    rowsBox.innerHTML = '<p class="msg">There is no item yet. Add one with the form above.</p>';
     return;
   }
 
@@ -121,7 +126,7 @@ function makeRow(product) {
   const row = document.createElement("article");
   row.className = "row";
   row.innerHTML =
-    '<img src="' + escapeHtml(product.img) + '" alt="">' +
+    '<img src="' + escapeHtml(product.img || "assets/favicon.svg") + '" alt="">' +
     "<div>" +
       "<h3>" + escapeHtml(product.name) + "</h3>" +
       '<p class="muted">' + escapeHtml(product.meta) + "</p>" +
@@ -162,23 +167,11 @@ async function savePrice(id, input, msg) {
 
   msg.textContent = "Saving…";
   try {
-    const answer = await fetch("/api/product/" + id, {
-      method: "POST",
-      headers: { "x-key": key, "content-type": "application/json" },
-      body: JSON.stringify({ price }),
-    });
-    const data = await answer.json().catch(() => ({}));
-
-    if (!answer.ok) {
-      msg.textContent = data.error || "Could not save.";
-      if (answer.status === 401) logoutBtn.click();
-      return;
-    }
-
-    input.value = data.price;
-    msg.textContent = "Saved. The site now shows KES " + money(data.price) + ".";
+    const row = await SBMStore.updatePrice(id, price);
+    input.value = row.price;
+    msg.textContent = "Saved. The live site shows KES " + money(row.price) + " in a few minutes.";
   } catch (error) {
-    msg.textContent = "The server did not answer. Try again.";
+    msg.textContent = error.message;
   }
 }
 
@@ -190,21 +183,10 @@ async function deleteProduct(id, name, row) {
   const msg = row.querySelector(".msg");
   msg.textContent = "Deleting…";
   try {
-    const answer = await fetch("/api/product/" + id + "/delete", {
-      method: "POST",
-      headers: { "x-key": key },
-    });
-    const data = await answer.json().catch(() => ({}));
-
-    if (!answer.ok) {
-      msg.textContent = data.error || "Could not delete.";
-      if (answer.status === 401) logoutBtn.click();
-      return;
-    }
-
+    await SBMStore.remove(id);
     row.remove();
   } catch (error) {
-    msg.textContent = "The server did not answer. Try again.";
+    msg.textContent = error.message;
   }
 }
 
@@ -221,53 +203,40 @@ addForm.addEventListener("submit", async (event) => {
   }
 
   addMsg.textContent = "Adding…";
+  let made;
   try {
-    const answer = await fetch("/api/products", {
-      method: "POST",
-      headers: { "x-key": key, "content-type": "application/json" },
-      body: JSON.stringify({
-        cat: data.get("cat"),
-        name: data.get("name"),
-        meta: data.get("meta"),
-        price: Number(data.get("price")),
-      }),
+    made = await SBMStore.add({
+      cat: data.get("cat"),
+      name: String(data.get("name") || "").trim(),
+      meta: String(data.get("meta") || "").trim(),
+      price: Number(data.get("price")),
     });
-    const made = await answer.json().catch(() => ({}));
-
-    if (!answer.ok) {
-      addMsg.textContent = made.error || "Could not add the item.";
-      if (answer.status === 401) logoutBtn.click();
-      return;
-    }
-
-    let blob;
-    try {
-      blob = await shrink(photo);
-    } catch (error) {
-      addMsg.textContent = "The item was added, but the photo did not work: " + error.message;
-      loadProducts();
-      return;
-    }
-
-    const up = await fetch("/api/product/" + made.id + "/image", {
-      method: "POST",
-      headers: { "x-key": key, "content-type": "image/jpeg" },
-      body: blob,
-    });
-    const upData = await up.json().catch(() => ({}));
-
-    if (!up.ok) {
-      addMsg.textContent = "The item was added, but the photo failed: " + (upData.error || "try again");
-      loadProducts();
-      return;
-    }
-
-    addForm.reset();
-    addMsg.textContent = "Added. It is on the site now.";
-    loadProducts();
   } catch (error) {
-    addMsg.textContent = "The server did not answer. Try again.";
+    addMsg.textContent = error.message;
+    return;
   }
+
+  let blob;
+  try {
+    blob = await shrink(photo);
+  } catch (error) {
+    addMsg.textContent = "The item was added, but the photo did not work: " + error.message;
+    loadProducts();
+    return;
+  }
+
+  addMsg.textContent = "Uploading the photo…";
+  try {
+    await SBMStore.uploadImage(made.id, blob);
+  } catch (error) {
+    addMsg.textContent = "The item was added, but the photo failed: " + error.message;
+    loadProducts();
+    return;
+  }
+
+  addForm.reset();
+  addMsg.textContent = "Added. The live site shows it in a few minutes.";
+  loadProducts();
 });
 
 // ---------- Change a photo ----------
@@ -285,23 +254,11 @@ async function sendPhoto(id, file, photo, msg) {
 
   msg.textContent = "Uploading the photo…";
   try {
-    const answer = await fetch("/api/product/" + id + "/image", {
-      method: "POST",
-      headers: { "x-key": key, "content-type": "image/jpeg" },
-      body: blob,
-    });
-    const data = await answer.json().catch(() => ({}));
-
-    if (!answer.ok) {
-      msg.textContent = data.error || "Could not save the photo.";
-      if (answer.status === 401) logoutBtn.click();
-      return;
-    }
-
-    photo.src = data.img;
-    msg.textContent = "New photo saved.";
+    const path = await SBMStore.uploadImage(id, blob);
+    photo.src = path + "?v=" + Date.now();
+    msg.textContent = "New photo saved. The live site shows it in a few minutes.";
   } catch (error) {
-    msg.textContent = "The server did not answer. Try again.";
+    msg.textContent = error.message;
   }
 }
 

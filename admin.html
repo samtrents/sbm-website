@@ -52,12 +52,17 @@
     .row img { grid-row: auto; width: 120px; height: 90px; }
     .row .msg { grid-column: 2 / -1; }
   }
-  .login form { display: grid; gap: .8rem; max-width: 320px; }
+  .login form { display: grid; gap: .8rem; max-width: 340px; }
   .login label { display: grid; gap: .35rem; font-size: .85rem; font-weight: 600; }
   .login input {
     padding: .7rem .8rem; border: 1px solid var(--line);
     border-radius: 8px; font: inherit;
   }
+  .help { margin: 1rem 0; font-size: .88rem; color: var(--ink-soft); }
+  .help summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  .help ol { margin: .6rem 0 0; padding-left: 1.2rem; display: grid; gap: .35rem; }
+  .help a { color: var(--wood); }
+  .small { font-size: .8rem; margin: .8rem 0 0; }
   .add { margin-bottom: 2rem; }
   .add h2 { font-size: 1.3rem; margin-bottom: .2rem; }
   .add__grid {
@@ -96,22 +101,45 @@
 <main class="admin__wrap">
 
   <section class="card login" id="gate">
-    <h1 id="gateTitle">Enter your password</h1>
-    <p class="muted" id="gateNote">This page is for you only. Customers see the prices you save here.</p>
+    <h1 id="gateTitle">Log in to edit the site</h1>
+    <p class="muted" id="gateNote">Your changes are saved in your GitHub repository. GitHub Pages then shows them to every visitor.</p>
+
+    <details class="help">
+      <summary>How to get an access token</summary>
+      <ol>
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> and log in to GitHub.</li>
+        <li>Token name: SBM admin. Expiration: 1 year.</li>
+        <li>Repository access: <strong>Only select repositories</strong>, then pick your website repository.</li>
+        <li>Repository permissions → <strong>Contents</strong>: Read and write.</li>
+        <li>Press <strong>Generate token</strong> and copy it. It starts with github_pat_.</li>
+      </ol>
+    </details>
+
     <form id="gateForm">
-      <label>Password
-        <input type="password" id="pass" required minlength="6" autocomplete="current-password">
+      <label>GitHub user name
+        <input type="text" id="owner" required autocomplete="username" placeholder="e.g. sbmfurniture">
+      </label>
+      <label>Repository
+        <input type="text" id="repo" required placeholder="e.g. sbm-website">
+      </label>
+      <label>Branch
+        <input type="text" id="branch" required value="main">
+      </label>
+      <label>Access token
+        <input type="password" id="pass" required autocomplete="current-password" placeholder="github_pat_…">
       </label>
       <button class="btn btn--primary" type="submit" id="gateBtn">Log in</button>
     </form>
     <p class="msg" id="gateMsg"></p>
+    <p class="muted small">This page keeps these details in this browser only. Press Log out on a device you share.</p>
   </section>
 
   <section id="panel" hidden>
-    <p class="muted">Change a price, then press <strong>Save</strong>. To change a photo, press <strong>Change photo</strong> and pick a file from your phone or laptop.</p>
+    <p class="muted">Change a price, then press <strong>Save price</strong>. To change a photo, press <strong>Change photo</strong> and pick a file. GitHub Pages shows the change in about 1 to 10 minutes.</p>
+
     <form class="add card" id="addForm">
       <h2>Add a new item</h2>
-      <p class="muted">Choose the section, fill the boxes and pick a photo. The item appears on the site at once.</p>
+      <p class="muted">Choose the section, fill the boxes and pick a photo.</p>
       <div class="add__grid">
         <label>Section
           <select name="cat" required>
@@ -145,6 +173,7 @@
 
 </main>
 
+<script src="js/api.js"></script>
 <script src="js/admin.js"></script>
 </body>
 </html>

@@ -76,8 +76,8 @@ document.querySelectorAll("[data-jump]").forEach((card) => {
 });
 
 // 6. Quote form -> WhatsApp message
-// CHANGE the number below to your real WhatsApp number (no plus sign, no spaces)
-const WHATSAPP_NUMBER = "254700000000";
+// This is your WhatsApp number: 0718 909 705, written with no plus sign and no spaces.
+const WHATSAPP_NUMBER = "254718909705";
 
 const form = document.getElementById("orderForm");
 if (form) {
@@ -103,8 +103,8 @@ if (form) {
 }
 
 // 7. Show the items, prices and photos that you saved on admin.html.
-//    A new item gets a new card here. If you open index.html from your laptop,
-//    this part does nothing and the page keeps the prices written in it.
+//    The admin page writes them into data/products.json in your repository.
+//    If that file is missing, the page keeps the prices written in index.html.
 
 function makeCard(from, row) {
   const card = from.cloneNode(true);
@@ -129,9 +129,9 @@ function fillCard(card, row) {
   if (price) price.textContent = priceText;
 
   const photo = card.querySelector(".product__media img");
-  if (photo) {
+  if (photo && row.img) {
     photo.alt = row.name || "";
-    if (row.img && !photo.getAttribute("src").endsWith(row.img)) photo.src = row.img;
+    if (!photo.getAttribute("src").endsWith(row.img)) photo.src = row.img;
   }
 
   const order = card.querySelector(".btn--wa");
@@ -143,10 +143,10 @@ function fillCard(card, row) {
 
 async function loadShopData() {
   try {
-    const answer = await fetch("/api/products", { cache: "no-store" });
+    const answer = await fetch("data/products.json", { cache: "no-store" });
     if (!answer.ok) return;
     const rows = await answer.json();
-    if (!Array.isArray(rows) || rows.length === 0) return;
+    if (!Array.isArray(rows)) return;
 
     const grid = document.getElementById("products");
     if (!grid) return;
