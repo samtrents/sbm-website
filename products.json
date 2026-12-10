@@ -1,0 +1,82 @@
+[
+  {
+    "id": "milano-sofa",
+    "cat": "sofas",
+    "name": "Milano L-Shape Sofa",
+    "meta": "Fabric · 5 seats · any length",
+    "price": 128000,
+    "img": "assets/img/sofa-lshape.jpg"
+  },
+  {
+    "id": "savanna-sofa",
+    "cat": "sofas",
+    "name": "Savanna Leather Sofa",
+    "meta": "Genuine leather · 3 seats",
+    "price": 89000,
+    "img": "assets/img/sofa-leather.jpg"
+  },
+  {
+    "id": "velvet-chair",
+    "cat": "sofas",
+    "name": "Velvet Accent Chair",
+    "meta": "Velvet · solid wood legs",
+    "price": 21000,
+    "img": "assets/img/accent-chair.jpg"
+  },
+  {
+    "id": "luna-bed",
+    "cat": "beds",
+    "name": "Luna Upholstered Bed",
+    "meta": "Queen 5×6 · fabric · tall headboard",
+    "price": 64000,
+    "img": "assets/img/bed-upholstered.jpg"
+  },
+  {
+    "id": "kidi-bunk",
+    "cat": "beds storage",
+    "name": "Kidi Bunk Bed",
+    "meta": "Solid wood · 3×6 · with ladder",
+    "price": 46000,
+    "img": "assets/img/bunk-bed.jpg"
+  },
+  {
+    "id": "mahogany-wardrobe",
+    "cat": "storage beds",
+    "name": "Mahogany 3-Door Wardrobe",
+    "meta": "Mahogany · mirror · 6 ft wide",
+    "price": 72000,
+    "img": "assets/img/wardrobe.jpg"
+  },
+  {
+    "id": "heritage-dining",
+    "cat": "dining",
+    "name": "Heritage 8-Seater Dining Set",
+    "meta": "Mahogany · table + 8 chairs",
+    "price": 148000,
+    "img": "assets/img/dining-mahogany.jpg"
+  },
+  {
+    "id": "nova-dining",
+    "cat": "dining",
+    "name": "Nova Glass Dining Set",
+    "meta": "Glass top · 6 seater",
+    "price": 76000,
+    "img": "assets/img/dining-glass.jpg"
+  },
+  {
+    "id": "marble-set",
+    "cat": "sofas storage",
+    "name": "Marble Coffee Table + TV Stand",
+    "meta": "Marble top · 2 pieces",
+    "price": 58000,
+    "img": "assets/img/coffee-table.jpg"
+  },
+  {
+    "id": "ergo-chair",
+    "cat": "office",
+    "name": "Ergo Office Chair",
+    "meta": "Mesh back · adjustable height",
+    "price": 24500,
+    "img": "assets/img/office-chair.jpg"
+  }
+]
