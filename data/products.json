@@ -78,5 +78,13 @@
     "meta": "Mesh back · adjustable height",
     "price": 24500,
     "img": "assets/img/office-chair.jpg"
+  },
+  {
+    "id": "chester-bed-4-6",
+    "cat": "beds",
+    "name": "Chester Bed 4*6",
+    "meta": "Pure Mahogany and Leather Fabric",
+    "price": 15000,
+    "img": ""
   }
 ]
