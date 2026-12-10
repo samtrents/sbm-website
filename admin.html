@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBM Furniture | Edit prices and photos</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+  .admin__bar {
+    position: sticky; top: 0; z-index: 5;
+    display: flex; align-items: center; gap: 1rem;
+    padding: .9rem clamp(1rem, 4vw, 2rem);
+    background: var(--ink); color: var(--cream);
+  }
+  .admin__bar p { margin: 0; font-size: .9rem; opacity: .8; }
+  .admin__bar .btn { margin-left: auto; }
+  .admin__wrap { width: min(900px, 100% - 2rem); margin: 2rem auto 4rem; }
+  .card {
+    background: #fff; border: 1px solid var(--line);
+    border-radius: var(--radius); padding: clamp(1.2rem, 3vw, 2rem);
+    box-shadow: var(--shadow);
+  }
+  .muted { color: var(--ink-soft); font-size: .9rem; }
+  .msg { margin: .5rem 0 0; font-size: .85rem; color: var(--wood); min-height: 1.2em; }
+  .rows { display: grid; gap: 1rem; margin: 1.2rem 0 2rem; }
+  .row {
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: .5rem 1rem;
+    align-items: center;
+    background: #fff; border: 1px solid var(--line);
+    border-radius: var(--radius); padding: .8rem;
+  }
+  .row img {
+    grid-row: span 3;
+    width: 96px; height: 72px; object-fit: cover;
+    border-radius: 8px; background: var(--cream-2);
+  }
+  .row h3 { margin: 0; font-size: 1rem; }
+  .row__price { display: flex; align-items: center; gap: .5rem; font-size: .8rem; color: var(--ink-soft); }
+  .row__price input {
+    width: 120px; padding: .45rem .6rem; font-size: .95rem;
+    border: 1px solid var(--line); border-radius: 8px; font-family: inherit;
+  }
+  .row__actions { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+  .row__actions .btn { cursor: pointer; }
+  .row .msg { grid-column: 2; margin: 0; }
+  @media (min-width: 620px) {
+    .row { grid-template-columns: 120px 1fr 190px auto; }
+    .row img { grid-row: auto; width: 120px; height: 90px; }
+    .row .msg { grid-column: 2 / -1; }
+  }
+  .login form { display: grid; gap: .8rem; max-width: 320px; }
+  .login label { display: grid; gap: .35rem; font-size: .85rem; font-weight: 600; }
+  .login input {
+    padding: .7rem .8rem; border: 1px solid var(--line);
+    border-radius: 8px; font: inherit;
+  }
+  .add { margin-bottom: 2rem; }
+  .add h2 { font-size: 1.3rem; margin-bottom: .2rem; }
+  .add__grid {
+    display: grid; gap: .8rem; margin: 1rem 0;
+    grid-template-columns: 1fr;
+  }
+  .add__grid label { display: grid; gap: .3rem; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+  .add__grid input, .add__grid select {
+    padding: .65rem .7rem; border: 1px solid var(--line);
+    border-radius: 8px; font: inherit; width: 100%; background: #fff;
+  }
+  .add__photo input { padding: .45rem; font-size: .85rem; }
+  .row__del {
+    background: none; border: 0; padding: .2rem;
+    color: var(--wood); font: inherit; font-size: .8rem;
+    text-decoration: underline; cursor: pointer;
+  }
+  @media (min-width: 620px) {
+    .add__grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .admin__bar p { display: none; }
+    .admin__bar { gap: .5rem; padding: .7rem .9rem; }
+    .admin__bar .logo__text { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="admin__bar">
+  <a class="logo logo--light" href="index.html"><span class="logo__mark">SBM</span><span class="logo__text">Furniture</span></a>
+  <p>Edit prices and photos</p>
+  <a class="btn btn--small btn--ghost" href="index.html">View site</a>
+</header>
+
+<main class="admin__wrap">
+
+  <section class="card login" id="gate">
+    <h1 id="gateTitle">Enter your password</h1>
+    <p class="muted" id="gateNote">This page is for you only. Customers see the prices you save here.</p>
+    <form id="gateForm">
+      <label>Password
+        <input type="password" id="pass" required minlength="6" autocomplete="current-password">
+      </label>
+      <button class="btn btn--primary" type="submit" id="gateBtn">Log in</button>
+    </form>
+    <p class="msg" id="gateMsg"></p>
+  </section>
+
+  <section id="panel" hidden>
+    <p class="muted">Change a price, then press <strong>Save</strong>. To change a photo, press <strong>Change photo</strong> and pick a file from your phone or laptop.</p>
+    <form class="add card" id="addForm">
+      <h2>Add a new item</h2>
+      <p class="muted">Choose the section, fill the boxes and pick a photo. The item appears on the site at once.</p>
+      <div class="add__grid">
+        <label>Section
+          <select name="cat" required>
+            <option value="sofas">Sofas (living room)</option>
+            <option value="beds">Beds (bedroom)</option>
+            <option value="dining">Dining room</option>
+            <option value="storage">Storage</option>
+            <option value="office">Office</option>
+          </select>
+        </label>
+        <label>Name
+          <input type="text" name="name" required placeholder="e.g. Zuri 6-Seater Sofa">
+        </label>
+        <label>Details
+          <input type="text" name="meta" placeholder="e.g. Fabric · 6 seats">
+        </label>
+        <label>Price (KES)
+          <input type="number" name="price" min="0" step="500" required placeholder="65000">
+        </label>
+        <label class="add__photo">Photo
+          <input type="file" name="photo" accept="image/*" required>
+        </label>
+      </div>
+      <button class="btn btn--primary" type="submit">Add the item</button>
+      <p class="msg" id="addMsg"></p>
+    </form>
+
+    <div class="rows" id="rows"></div>
+    <button class="btn btn--dark" id="logout" type="button">Log out</button>
+  </section>
+
+</main>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

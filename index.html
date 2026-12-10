@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SBM Furniture and Interior Designs | Sofas, Beds &amp; Dining Sets in Nairobi</title>
+<meta name="description" content="SBM Furniture makes handcrafted sofas, beds, dining sets, wardrobes and office furniture. Custom sizes. Delivery across Kenya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ===== Top notice bar ===== -->
+<div class="topbar">
+  <p>Free delivery inside Nairobi · Custom sizes available</p>
+  <a href="tel:+254740398772">Call 0740398772</a>
+</div>
+
+<!-- ===== Header ===== -->
+<header class="header" id="header">
+  <div class="wrap header__inner">
+    <a class="logo" href="#top" aria-label="SBM Furniture home">
+      <span class="logo__mark">SBM</span>
+      <span class="logo__text">Furniture</span>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main menu">
+      <a href="#shop">Shop</a>
+      <a href="#categories">Categories</a>
+      <a href="#custom">Custom orders</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header__actions">
+      <!-- CHANGE THIS NUMBER to your WhatsApp number, with no plus sign and no spaces -->
+      <a class="btn btn--wa btn--small" href="https://wa.me/254718909705?text=Hi%20SBM%2C%20I%20would%20like%20to%20know%20more%20about%20your%20furniture." target="_blank" rel="noopener">WhatsApp us</a>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <img class="hero__img" src="assets/img/hero.jpg" alt="Warm living room with a brown leather sofa and wooden coffee table">
+    <div class="hero__shade"></div>
+    <div class="wrap hero__inner">
+      <p class="eyebrow">New collection 2026</p>
+      <h1>Furniture that fits<br>your home and your budget.</h1>
+      <p class="hero__text">Handcrafted sofas, beds, dining sets and wardrobes. Solid wood frames, good fabric, fair prices. We deliver across Kenya.</p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#shop">See designs and prices</a>
+        <a class="btn btn--ghost" href="#custom">Order a custom size</a>
+      </div>
+      <ul class="hero__stats">
+        <li><strong>150+</strong><span>designs</span></li>
+        <li><strong>4.9★</strong><span>customer rating</span></li>
+        <li><strong>7–14</strong><span>days delivery</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Trust strip ===== -->
+  <ul class="trust wrap">
+    <li><span>✔</span> Solid hardwood frames</li>
+    <li><span>✔</span> Custom sizes</li>
+    <li><span>✔</span> Free assembly in Nairobi</li>
+    <li><span>✔</span> 2-year warranty</li>
+  </ul>
+
+  <!-- ===== Categories ===== -->
+  <section class="section" id="categories">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow">Browse</p>
+        <h2>Shop by room</h2>
+        <p class="section__text">Pick a room and see the pieces we make. Every item can be made in another size, colour or wood.</p>
+      </div>
+
+      <div class="cats">
+        <a class="cat" href="#shop" data-jump="sofas">
+          <img src="assets/img/sofa-lshape.jpg" alt="Grey L-shaped sofa in a bright living room" loading="lazy">
+          <div class="cat__label"><span>01</span><h3>Living room</h3><p>Sofas, coffee tables, TV stands</p></div>
+        </a>
+        <a class="cat" href="#shop" data-jump="beds">
+          <img src="assets/img/bed-upholstered.jpg" alt="Upholstered bed with a tall headboard" loading="lazy">
+          <div class="cat__label"><span>02</span><h3>Bedroom</h3><p>Beds, wardrobes, dressing tables</p></div>
+        </a>
+        <a class="cat" href="#shop" data-jump="dining">
+          <img src="assets/img/dining-mahogany.jpg" alt="Mahogany dining table with eight chairs" loading="lazy">
+          <div class="cat__label"><span>03</span><h3>Dining room</h3><p>4 to 8 seater dining sets</p></div>
+        </a>
+        <a class="cat" href="#shop" data-jump="office">
+          <img src="assets/img/office-chair.jpg" alt="Ergonomic office chair beside a desk" loading="lazy">
+          <div class="cat__label"><span>04</span><h3>Office</h3><p>Chairs, desks, storage</p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Shop ===== -->
+  <section class="section section--cream" id="shop">
+    <div class="wrap">
+      <div class="section__head section__head--row">
+        <div>
+          <p class="eyebrow">Our designs</p>
+          <h2>Prices you can plan with</h2>
+          <p class="section__text">All prices are in Kenya Shillings and include VAT. A custom size can change the price a little.</p>
+        </div>
+        <div class="filters" role="tablist" aria-label="Filter furniture">
+          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter" data-filter="sofas" role="tab" aria-selected="false">Sofas</button>
+          <button class="filter" data-filter="beds" role="tab" aria-selected="false">Beds</button>
+          <button class="filter" data-filter="dining" role="tab" aria-selected="false">Dining</button>
+          <button class="filter" data-filter="storage" role="tab" aria-selected="false">Storage</button>
+          <button class="filter" data-filter="office" role="tab" aria-selected="false">Office</button>
+        </div>
+      </div>
+
+      <div class="products" id="products">
+
+      <!--
+        HOW TO EDIT A PRODUCT
+        1. PHOTO: put your photo in the assets/img folder, then change the file name
+           inside src="assets/img/sofa-lshape.jpg". Use a JPG about 1000 pixels wide.
+        2. NAME: change the words inside <h3>...</h3>.
+        3. PRICE: change it in TWO places:
+             - the <span class="price"> line
+             - the ?text=... part of the WhatsApp link below it (use %20 for a space)
+        4. CATEGORY: data-cat="sofas" can be sofas, beds, dining, storage or office.
+           Write two words, like data-cat="beds storage", to show it in both groups.
+        5. NEW ITEM: copy one whole <article> ... </article> block and paste it after it.
+      -->
+
+        <article class="product" data-id="milano-sofa" data-cat="sofas">
+          <div class="product__media">
+            <img src="assets/img/sofa-lshape.jpg" alt="Milano L-shaped sofa in light grey fabric">
+            <span class="tag">Best seller</span>
+          </div>
+          <div class="product__body">
+            <h3>Milano L-Shape Sofa</h3>
+            <p class="product__meta">Fabric · 5 seats · any length</p>
+            <div class="product__foot">
+              <span class="price">KES 128,000</span>
+              <a class="btn btn--small btn--wa" href="https://wa.me/254700000000?text=Hi%20SBM%2C%20I%20want%20to%20order%20the%20Milano%20L-Shape%20Sofa%20(KES%20128%2C000)." target="_blank" rel="noopener">Order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-id="savanna-sofa" data-cat="sofas">
+          <div class="product__media">
+            <img src="assets/img/sofa-leather.jpg" alt="Brown leather three seater sofa">
+          </div>
+          <div class="product__body">
+            <h3>Savanna Leather Sofa</h3>
+            <p class="product__meta">Genuine leather · 3 seats</p>
+            <div class="product__foot">
+              <span class="price">KES 89,000</span>
+              <a class="btn btn--small btn--wa" href="https://wa.me/254700000000?text=Hi%20SBM%2C%20I%20want%20to%20order%20the%20Savanna%20Leather%20Sofa%20(KES%2089%2C000)." target="_blank" rel="noopener">Order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-id="velvet-chair" data-cat="sofas">
+          <div class="product__media">
+            <img src="assets/img/accent-chair.jpg" alt="Velvet accent chair with wooden legs">
+          </div>
+          <div class="product__body">
+            <h3>Velvet Accent Chair</h3>
+            <p class="product__meta">Velvet · solid wood legs</p>
+            <div class="product__foot">
+              <span class="price">KES 21,000</span>
+              <a class="btn btn--small btn--wa" href="https://wa.me/254700000000?text=Hi%20SBM%2C%20I%20want%20to%20order%20the%20Velvet%20Accent%20Chair%20(KES%2021%2C000)." target="_blank" rel="noopener">Order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-id="luna-bed" data-cat="beds">
+          <div class="product__media">
+            <img src="assets/img/bed-upholstered.jpg" alt="Queen size upholstered bed with tall headboard">
+            <span class="tag">Popular</span>
+          </div>
+          <div class="product__body">
+            <h3>Luna Upholstered Bed</h3>
+            <p class="product__meta">Queen 5×6 · fabric · tall headboard</p>
+            <div class="product__foot">
+              <span class="price">KES 64,000</span>
+              <a class="btn btn--small btn--wa" href="https://wa.me/254718909705?text=Hi%20SBM%2C%20I%20want%20to%20order%20the%20Luna%20Upholstered%20Bed%20(KES%2064%2C000)." target="_blank" rel="noopener">Order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-id="kidi-bunk" data-cat="beds storage">
+          <div class="product__media">
+            <img src="assets/img/bunk-bed.jpg" alt="Wooden children's bunk bed with a ladder">
+          </div>
+          <div class="product__body">
+            <h3>Kidi Bunk Bed</h3>
+            <p class="product__meta">Solid wood · 3×6 · with ladder</p>
+            <div class="product__foot">
+              <span class="price">KES 46,000</span>
+              <a class="btn btn--small btn--wa" href="https://wa.me/254718909705?text=Hi%20SBM%2C%20I%20want%20to%20order%20the%20Kidi%20Bunk%20Bed%20(KES%2046%2C000)." target="_blank" rel="noopener">Order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-id="mahogany-wardrobe" data-cat="storage beds">
+          <div class="product__media">
+            <img src="assets/img/wardrobe.jpg" alt="Mahogany three door wardrobe with mirror">
+          </div>
+          <div class="product__body">
+            <h3>Mahogany 3-Door Wardrobe</h3>
+            <p class="product__meta">Mahogany · mirror · 6 ft wide</p>
+            <div class="product__foot">
+              <span class="price">KES 72,000</span>
+              <a class="btn btn--small btn--wa" href="https://wa.me/254718909705?text=Hi%20SBM%2C%20I%20want%20to%20order%20the%20Mahogany%203-Door%20Wardrobe%20(KES%2072%2C000)." target="_blank" rel="noopener">Order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-id="heritage-dining" data-cat="dining">
+          <div class="product__media">
+            <img src="assets/img/dining-mahogany.jpg" alt="Eight seater mahogany dining set">
+          </div>
+          <div class="product__body">
+            <h3>Heritage 8-Seater Dining Set</h3>
+            <p class="product__meta">Mahogany · table + 8 chairs</p>
+            <div class="product__foot">
+              <span class="price">KES 148,000</span>
+              <a class="btn btn--small btn--wa" href="https://wa.me/254718909705?text=Hi%20SBM%2C%20I%20want%20to%20order%20the%20Heritage%208-Seater%20Dining%20Set%20(KES%20148%2C000)." target="_blank" rel="noopener">Order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-id="nova-dining" data-cat="dining">
+          <div class="product__media">
+            <img src="assets/img/dining-glass.jpg" alt="Glass top six seater dining table with white chairs">
+          </div>
+          <div class="product__body">
+            <h3>Nova Glass Dining Set</h3>
+            <p class="product__meta">Glass top · 6 seater</p>
+            <div class="product__foot">
+              <span class="price">KES 76,000</span>
+              <a class="btn btn--small btn--wa" href="https://wa.me/254718909705?text=Hi%20SBM%2C%20I%20want%20to%20order%20the%20Nova%20Glass%20Dining%20Set%20(KES%2076%2C000)." target="_blank" rel="noopener">Order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-id="marble-set" data-cat="sofas storage">
+          <div class="product__media">
+            <img src="assets/img/coffee-table.jpg" alt="Marble coffee table with a matching TV stand">
+            <span class="tag">Set price</span>
+          </div>
+          <div class="product__body">
+            <h3>Marble Coffee Table + TV Stand</h3>
+            <p class="product__meta">Marble top · 2 pieces</p>
+            <div class="product__foot">
+              <span class="price">KES 58,000</span>
+              <a class="btn btn--small btn--wa" href="https://wa.me/254718909705?text=Hi%20SBM%2C%20I%20want%20to%20order%20the%20Marble%20Coffee%20Table%20%2B%20TV%20Stand%20(KES%2058%2C000)." target="_blank" rel="noopener">Order</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="product" data-id="ergo-chair" data-cat="office">
+          <div class="product__media">
+            <img src="assets/img/office-chair.jpg" alt="Ergonomic office chair with mesh back">
+          </div>
+          <div class="product__body">
+            <h3>Ergo Office Chair</h3>
+            <p class="product__meta">Mesh back · adjustable height</p>
+            <div class="product__foot">
+              <span class="price">KES 24,500</span>
+              <a class="btn btn--small btn--wa" href="https://wa.me/254718909705?text=Hi%20SBM%2C%20I%20want%20to%20order%20the%20Ergo%20Office%20Chair%20(KES%2024%2C500)." target="_blank" rel="noopener">Order</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p class="products__empty" id="empty" hidden>No item in this group yet. Tap “All” to see everything.</p>
+    </div>
+  </section>
+
+  <!-- ===== Custom orders ===== -->
+  <section class="custom" id="custom">
+    <div class="wrap custom__inner">
+      <div>
+        <p class="eyebrow eyebrow--light">Made for your space</p>
+        <h2>We build to your exact size and colour.</h2>
+        <p>Send us a photo of the room or a drawing. We make the piece to fit. You choose the wood, the fabric and the finish.</p>
+        <a class="btn btn--primary" href="#contact">Start a custom order</a>
+      </div>
+      <ol class="steps">
+        <li><span>1</span><div><h3>Send the details</h3><p>Give us the size, the design and your budget.</p></div></li>
+        <li><span>2</span><div><h3>Get a quote</h3><p>We reply with a price and a delivery date.</p></div></li>
+        <li><span>3</span><div><h3>We build and deliver</h3><p>You pay 50% first. We assemble it at your home.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="section" id="about">
+    <div class="wrap about">
+      <div class="about__media">
+        <img src="assets/img/hero.jpg" alt="SBM showroom corner with a sofa and warm lights" loading="lazy">
+      </div>
+      <div class="about__text">
+        <p class="eyebrow">About SBM</p>
+        <h2>A family workshop in Nairobi.</h2>
+        <p>SBM Furniture started as a small carpentry shop. Today we make furniture for homes, offices and rentals across Kenya. We cut, join and finish every piece in our own workshop, so we control the quality.</p>
+        <ul class="checks">
+          <li>Solid mahogany and mvule frames, not glued sawdust boards</li>
+          <li>High-density foam that keeps its shape</li>
+          <li>Fabrics and leather you can touch before you buy</li>
+          <li>Clear prices. No hidden delivery fee inside Nairobi</li>
+        </ul>
+        <a class="btn btn--dark" href="#contact">Visit our showroom</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Testimonials ===== -->
+  <section class="section section--cream">
+    <div class="wrap">
+      <div class="section__head">
+        <p class="eyebrow">Customers</p>
+        <h2>What our customers say</h2>
+      </div>
+      <div class="quotes">
+        <figure class="quote">
+          <p>“The sofa came in the exact size I asked for. It fits my sitting room wall perfectly.”</p>
+          <figcaption><strong>Grace M.</strong><span>Kileleshwa, Nairobi</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <p>“Good mahogany dining set. The price was lower than the shops in town and the finish is clean.”</p>
+          <figcaption><strong>Peter K.</strong><span>Ruiru</span></figcaption>
+        </figure>
+        <figure class="quote">
+          <p>“They delivered and assembled the beds in one afternoon. Very easy to deal with.”</p>
+          <figcaption><strong>Faith A.</strong><span>Kitengela</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="section" id="contact">
+    <div class="wrap contact">
+      <div class="contact__info">
+        <p class="eyebrow">Contact</p>
+        <h2>Talk to us today</h2>
+        <p>Tell us what you need. We reply on WhatsApp within a few minutes during working hours.</p>
+
+        <dl class="info">
+          <dt>Showroom</dt>
+          <dd>Embakasi Pipeline, Nairobi <!-- CHANGE to your real address --></dd>
+          <dt>Phone / WhatsApp</dt>
+          <dd><a href="tel:+254718909705">0718909705</a></dd>
+          <dt>Email</dt>
+          <dd><a href="mailto:hello@sbmfurniture.co.ke">hello@sbmfurniture.co.ke</a></dd>
+          <dt>Open</dt>
+          <dd>Mon–Sun, 8:30 am – 8:00 pm</dd>
+        </dl>
+
+        <a class="btn btn--wa" href="https://wa.me/254718909705?text=Hi%20SBM%2C%20I%20would%20like%20a%20quote." target="_blank" rel="noopener">Chat on WhatsApp</a>
+      </div>
+
+      <form class="form" id="orderForm">
+        <h3>Request a quote</h3>
+        <p class="form__note">Fill this form. It opens WhatsApp with your message ready to send.</p>
+
+        <label>Your name
+          <input type="text" name="name" required placeholder="e.g. Grace Mwangi">
+        </label>
+
+        <label>Phone number
+          <input type="tel" name="phone" required placeholder="07xx xxx xxx">
+        </label>
+
+        <label>What do you need?
+          <select name="item" required>
+            <option value="">Choose a piece</option>
+            <option>Sofa</option>
+            <option>Bed</option>
+            <option>Dining set</option>
+            <option>Wardrobe</option>
+            <option>Coffee table / TV stand</option>
+            <option>Office furniture</option>
+            <option>Other / custom piece</option>
+          </select>
+        </label>
+
+        <label>Details (size, colour, budget)
+          <textarea name="details" rows="3" placeholder="e.g. 3-seater sofa, grey fabric, 2.2 m long"></textarea>
+        </label>
+
+        <button class="btn btn--primary btn--full" type="submit">Send on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div>
+      <a class="logo logo--light" href="#top"><span class="logo__mark">SBM</span><span class="logo__text">Furniture</span></a>
+      <p>Handcrafted furniture for Kenyan homes and offices.</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="#shop">Sofas</a>
+      <a href="#shop">Beds</a>
+      <a href="#shop">Dining</a>
+      <a href="#shop">Storage</a>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <a href="#about">About us</a>
+      <a href="#custom">Custom orders</a>
+      <a href="#contact">Contact</a>
+      <a href="admin.html">Owner login</a>
+    </div>
+    <div>
+      <h4>Reach us</h4>
+      <a href="tel:+254740398772">0740398772</a>
+      <a href="mailto:hello@sbmfurniture.co.ke">hello@sbmfurniture.co.ke</a>
+      <a href="#contact">Emakasi Pipeline, Nairobi</a>
+    </div>
+  </div>
+  <div class="wrap footer__bottom">
+    <p>© <span id="year">2026</span> SBM Furniture and Interior Designs. All rights reserved.</p>
+    <p>Prices in KES. Delivery charged outside Nairobi.</p>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/254700000000?text=Hi%20SBM%2C%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a>
+
+<script src="js/main.js"></script>
+</body>
+</html>
