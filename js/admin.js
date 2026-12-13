@@ -14,6 +14,17 @@ const logoutBtn = document.getElementById("logout");
 const addForm = document.getElementById("addForm");
 const addMsg = document.getElementById("addMsg");
 
+const ordersRefresh = document.getElementById("ordersRefresh");
+const ordersMsg = document.getElementById("ordersMsg");
+const ordersList = document.getElementById("ordersList");
+const ordersSetup = document.getElementById("ordersSetup");
+const ordersUrl = document.getElementById("ordersUrl");
+const ordersKey = document.getElementById("ordersKey");
+const ordersSave = document.getElementById("ordersSave");
+const ordersSetupMsg = document.getElementById("ordersSetupMsg");
+
+const ORDERS_CONFIG_FILE = "data/orders-config.json";
+
 const ownerInput = document.getElementById("owner");
 const repoInput = document.getElementById("repo");
 const branchInput = document.getElementById("branch");
@@ -100,6 +111,7 @@ function showPanel() {
   panel.hidden = false;
   gateBtn.textContent = "Log in";
   loadProducts();
+  startOrders();
 }
 
 async function loadProducts() {
@@ -155,6 +167,150 @@ function makeRow(product) {
 
   return row;
 }
+
+// ---------- Orders from the website ----------
+
+let ordersLoaded = false;
+
+async function startOrders() {
+  ordersUrl.value = localStorage.getItem("sbm-orders-url") || "";
+  ordersKey.value = localStorage.getItem("sbm-orders-key") || "";
+
+  if (!ordersUrl.value) {
+    try {
+      const answer = await fetch(ORDERS_CONFIG_FILE, { cache: "no-store" });
+      if (answer.ok) {
+        const config = await answer.json();
+        if (config && config.url) {
+          ordersUrl.value = config.url;
+          localStorage.setItem("sbm-orders-url", config.url);
+        }
+      }
+    } catch (error) {
+      // No endpoint saved yet.
+    }
+  }
+
+  if (!ordersUrl.value) {
+    ordersList.innerHTML =
+      '<p class="muted">No orders endpoint yet. Follow the steps below to connect a Google Sheet.</p>';
+    return;
+  }
+
+  if (!ordersLoaded) loadOrders();
+}
+
+async function loadOrders() {
+  const base = ordersUrl.value.trim();
+  const key = ordersKey.value.trim();
+
+  if (!base) {
+    ordersMsg.textContent = "Paste your orders endpoint URL first.";
+    return;
+  }
+  if (!key) {
+    ordersMsg.textContent = "Type the secret key from your Apps Script.";
+    return;
+  }
+
+  ordersRefresh.disabled = true;
+  ordersMsg.textContent = "Loading…";
+
+  try {
+    const answer = await fetch(
+      base + (base.includes("?") ? "&" : "?") + "key=" + encodeURIComponent(key),
+      { cache: "no-store" }
+    );
+    if (!answer.ok) throw new Error("The orders endpoint did not answer (code " + answer.status + ").");
+    const data = await answer.json();
+    if (!data || data.ok !== true) {
+      throw new Error((data && data.error) || "The orders endpoint refused the request.");
+    }
+    showOrders(Array.isArray(data.orders) ? data.orders : []);
+    ordersMsg.textContent = "";
+    ordersLoaded = true;
+  } catch (error) {
+    ordersMsg.textContent = error.message;
+  } finally {
+    ordersRefresh.disabled = false;
+  }
+}
+
+function showOrders(orders) {
+  if (!orders.length) {
+    ordersList.innerHTML = '<p class="muted">There is no order yet.</p>';
+    return;
+  }
+
+  ordersList.innerHTML = "";
+  orders.forEach((order) => {
+    const box = document.createElement("article");
+    box.className = "order";
+
+    const phone = String(order.phone || "");
+    const callable = phone.replace(/[^0-9+]/g, "");
+
+    box.innerHTML =
+      '<div class="order__top"><strong>' + escapeHtml(order.name) + "</strong>" +
+        (callable
+          ? '<a href="tel:' + escapeHtml(callable) + '">' + escapeHtml(phone) + "</a>"
+          : '<span class="muted">No phone</span>') +
+      "</div>" +
+      "<p>" + escapeHtml(order.item) +
+        (order.price ? " · " + escapeHtml(order.price) : "") + "</p>" +
+      "<p>Location: " + escapeHtml(order.location) + "</p>" +
+      '<p class="muted">' + escapeHtml(formatDate(order.at)) + "</p>";
+
+    ordersList.appendChild(box);
+  });
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value || "");
+  return date.toLocaleString("en-KE", {
+    day: "numeric", month: "short", year: "numeric",
+    hour: "2-digit", minute: "2-digit",
+  });
+}
+
+ordersRefresh.addEventListener("click", () => {
+  ordersLoaded = false;
+  loadOrders();
+});
+
+ordersSetup.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const url = ordersUrl.value.trim();
+  const key = ordersKey.value.trim();
+
+  if (!url || !key) {
+    ordersSetupMsg.textContent = "Type the endpoint URL and the secret key.";
+    return;
+  }
+
+  ordersSave.disabled = true;
+  ordersSetupMsg.textContent = "Saving…";
+
+  try {
+    await SBMStore.saveOrderConfig(url);
+  } catch (error) {
+    ordersSetupMsg.textContent =
+      "The endpoint is saved in this browser, but GitHub did not take it: " + error.message;
+    localStorage.setItem("sbm-orders-url", url);
+    localStorage.setItem("sbm-orders-key", key);
+    ordersSave.disabled = false;
+    return;
+  }
+
+  localStorage.setItem("sbm-orders-url", url);
+  localStorage.setItem("sbm-orders-key", key);
+  ordersSetupMsg.textContent = "Saved. The website sends new orders here.";
+  ordersSave.disabled = false;
+  ordersLoaded = false;
+  loadOrders();
+});
 
 // ---------- Save a price ----------
 

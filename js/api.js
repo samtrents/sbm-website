@@ -203,6 +203,17 @@ const SBMStore = (() => {
         "Delete " + row.name
       );
     },
+    async saveOrderConfig(url) {
+      const path = "data/orders-config.json";
+      const existing = await getFile(path);
+      const text = JSON.stringify({ url }, null, 2) + "\n";
+      await putFile(
+        path,
+        textToBase64(text),
+        "Set the orders endpoint",
+        existing ? existing.sha : ""
+      );
+    },
     async uploadImage(id, blob) {
       const path = UPLOAD_DIR + "/" + id + ".jpg";
       const existing = await getFile(path);

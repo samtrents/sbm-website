@@ -80,6 +80,30 @@
     color: var(--wood); font: inherit; font-size: .8rem;
     text-decoration: underline; cursor: pointer;
   }
+  .orders { margin-top: 2rem; }
+  .orders h2 { font-size: 1.3rem; margin-bottom: .2rem; }
+  .orders__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin: 1rem 0; }
+  .orders__bar .msg { margin: 0; }
+  .orders__list { display: grid; gap: .7rem; }
+  .order {
+    border: 1px solid var(--line); border-radius: var(--radius);
+    padding: .8rem .9rem; background: #fff;
+  }
+  .order__top { display: flex; flex-wrap: wrap; gap: .3rem .8rem; align-items: baseline; }
+  .order__top strong { font-size: .98rem; }
+  .order__top a { color: var(--wood); font-size: .9rem; }
+  .order p { margin: .2rem 0 0; font-size: .88rem; }
+  .order .muted { font-size: .78rem; }
+  .orders__setup {
+    display: grid; gap: .8rem; margin-top: 1rem;
+    border-top: 1px solid var(--line); padding-top: 1rem;
+  }
+  .orders__setup label { display: grid; gap: .3rem; font-size: .8rem; font-weight: 600; color: var(--ink-soft); }
+  .orders__setup input { padding: .65rem .7rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; width: 100%; }
+  .orders__setup button { justify-self: start; cursor: pointer; }
+  @media (min-width: 620px) {
+    .orders__setup { grid-template-columns: 1fr 1fr auto; align-items: end; }
+  }
   @media (min-width: 620px) {
     .add__grid { grid-template-columns: 1fr 1fr; }
   }
@@ -168,6 +192,43 @@
     </form>
 
     <div class="rows" id="rows"></div>
+
+    <section class="card orders" id="ordersCard">
+      <h2>Orders</h2>
+      <p class="muted">Orders placed on the website show here. Connect a free Google Sheet so every order is saved.</p>
+
+      <div class="orders__bar">
+        <button class="btn btn--small btn--dark" id="ordersRefresh" type="button">Show orders</button>
+        <p class="msg" id="ordersMsg"></p>
+      </div>
+
+      <div class="orders__list" id="ordersList"></div>
+
+      <details class="help">
+        <summary>Connect a Google Sheet to save the orders</summary>
+        <ol>
+          <li>Make a new Google Sheet and name it <strong>SBM orders</strong>.</li>
+          <li>In the sheet press <strong>Extensions</strong>, then <strong>Apps Script</strong>.</li>
+          <li>Delete the code in the editor. Paste all the code from <strong>google-sheet-orders.gs</strong> (in your website folder). Change the word <strong>SECRET</strong> to a long word of your choice.</li>
+          <li>Press <strong>Deploy</strong>, then <strong>New deployment</strong>. Type: <strong>Web app</strong>. Execute as: <strong>Me</strong>. Who has access: <strong>Anyone</strong>.</li>
+          <li>Press <strong>Deploy</strong> and copy the Web app URL. It ends with <strong>/exec</strong>.</li>
+          <li>Paste that URL below. Type the same SECRET word as the key. Press <strong>Save</strong>.</li>
+          <li>Orders now go into your sheet and into this page.</li>
+        </ol>
+      </details>
+
+      <form class="orders__setup" id="ordersSetup">
+        <label>Orders endpoint URL
+          <input type="url" id="ordersUrl" placeholder="https://script.google.com/macros/s/…/exec">
+        </label>
+        <label>Secret key
+          <input type="password" id="ordersKey" placeholder="the SECRET word in your script">
+        </label>
+        <button class="btn btn--small btn--primary" type="submit" id="ordersSave">Save</button>
+      </form>
+      <p class="msg" id="ordersSetupMsg"></p>
+    </section>
+
     <button class="btn btn--dark" id="logout" type="button">Log out</button>
   </section>
 
